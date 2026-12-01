@@ -1,36 +1,36 @@
+module "jumpbox" {
+  source = "./modules/linux-vm"
 
-terraform {
-  required_version = ">= 1.5.0"
+  name                = "JumpBox"
+  location            = azurerm_resource_group.soc.location
+  resource_group_name = azurerm_resource_group.soc.name
+  subnet_id           = azurerm_subnet.soc.id
+  private_ip          = "10.0.0.4"
+  public_ip           = true
+  size                = var.jumpbox_size
+  admin_username      = var.admin_username
+  ssh_public_key      = trimspace(file(pathexpand(var.azure_cli_public_key_path)))
 
-  required_providers {
-    azurerm = {
-      source  = "hashicorp/azurerm"
-      version = "~> 4.0"
-    }
+  depends_on = [azurerm_subnet_network_security_group_association.soc]
+}
+
+module "webservers" {
+  source = "./modules/linux-vm"
+
+  for_each = {
+    "Web-1" = "10.0.0.5"
+    "Web-2" = "10.0.0.6"
   }
+
+  name                = each.key
+  location            = azurerm_resource_group.soc.location
+  resource_group_name = azurerm_resource_group.soc.name
+  subnet_id           = azurerm_subnet.soc.id
+  private_ip          = each.value
+  public_ip           = false
+  size                = var.web_size
+  admin_username      = var.admin_username
+  ssh_public_key      = trimspace(file(pathexpand(var.ansible_public_key_path)))
+
+  depends_on = [azurerm_subnet_network_security_group_association.soc]
 }
-
-provider "azurerm" {
-  features {}
-
-  resource_provider_registrations = "none"
-}
-
-resource "azurerm_resource_group" "test" {
-  name     = "rg-terraform-smoke-test"
-  location = "westeurope"
-
-  tags = {
-    environment = "test"
-    managed_by  = "terraform"
-  }
-}
-
-output "resource_group_name" {
-  value = azurerm_resource_group.test.name
-}
-
-output "resource_group_id" {
-  value = azurerm_resource_group.test.id
-}
-
