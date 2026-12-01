@@ -9,7 +9,7 @@ module "jumpbox" {
   public_ip           = true
   size                = var.jumpbox_size
   admin_username      = var.admin_username
-  ssh_public_key      = trimspace(file(pathexpand(var.azure_cli_public_key_path)))
+  ssh_public_key      = trimspace(file(pathexpand(var.home_public_key_path)))
 
   depends_on = [azurerm_subnet_network_security_group_association.soc]
 }

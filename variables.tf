@@ -33,9 +33,9 @@ variable "web_size" {
   default = "Standard_B2als_v2"
 }
 
-variable "azure_cli_public_key_path" {
+variable "home_public_key_path" {
   type    = string
-  default = "~/.ssh/soc-azure-cli.pub"
+  default = "~/.ssh/soc-home.pub"
 }
 
 variable "ansible_public_key_path" {

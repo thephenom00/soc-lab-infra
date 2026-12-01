@@ -20,7 +20,7 @@ export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)
 mkdir -p ~/.ssh
 chmod 700 ~/.ssh
 # Generate once; never overwrite existing keys accidentally.
-ssh-keygen -t rsa -b 4096 -f ~/.ssh/soc-azure-cli
+ssh-keygen -t rsa -b 4096 -f ~/.ssh/soc-home
 ssh-keygen -t rsa -b 4096 -N '' -f ~/.ssh/soc-ansible
 
 cp terraform.tfvars.example terraform.tfvars
@@ -41,16 +41,16 @@ The provider's automatic registration is disabled; Microsoft.Compute and Microso
 
 ```bash
 JUMP_IP=$(terraform output -raw jumpbox_public_ip)
-ssh -i ~/.ssh/soc-azure-cli azadmin@$JUMP_IP
+ssh -i ~/.ssh/soc-home azadmin@$JUMP_IP
 ```
 
 The two web machines are configured with the dedicated Ansible public key. To use that key from the JumpBox, copy the corresponding private key securely via SSH from your laptop. Never commit it to Git or put it into Terraform state or VM custom data.
 
 ```bash
-ssh -i ~/.ssh/soc-azure-cli azadmin@$JUMP_IP 'install -d -m 700 ~/.ssh/soc-ansible'
-scp -i ~/.ssh/soc-azure-cli ~/.ssh/soc-ansible azadmin@$JUMP_IP:.ssh/soc-ansible/id_rsa
-scp -i ~/.ssh/soc-azure-cli ~/.ssh/soc-ansible.pub azadmin@$JUMP_IP:.ssh/soc-ansible/id_rsa.pub
-ssh -i ~/.ssh/soc-azure-cli azadmin@$JUMP_IP 'chmod 600 ~/.ssh/soc-ansible/id_rsa; chmod 644 ~/.ssh/soc-ansible/id_rsa.pub'
+ssh -i ~/.ssh/soc-home azadmin@$JUMP_IP 'install -d -m 700 ~/.ssh/soc-ansible'
+scp -i ~/.ssh/soc-home ~/.ssh/soc-ansible azadmin@$JUMP_IP:.ssh/soc-ansible/id_rsa
+scp -i ~/.ssh/soc-home ~/.ssh/soc-ansible.pub azadmin@$JUMP_IP:.ssh/soc-ansible/id_rsa.pub
+ssh -i ~/.ssh/soc-home azadmin@$JUMP_IP 'chmod 600 ~/.ssh/soc-ansible/id_rsa; chmod 644 ~/.ssh/soc-ansible/id_rsa.pub'
 ```
 
 On JumpBox:
