@@ -1,5 +1,5 @@
 module "jumpbox" {
-  source = "./modules/linux-vm"
+  source = "./modules/vm"
 
   name                = "JumpBox"
   location            = azurerm_resource_group.soc.location
@@ -15,7 +15,7 @@ module "jumpbox" {
 }
 
 module "webservers" {
-  source = "./modules/linux-vm"
+  source = "./modules/vm"
 
   for_each = {
     "Web-1" = "10.0.0.5"
