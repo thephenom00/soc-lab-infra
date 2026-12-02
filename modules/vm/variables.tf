@@ -19,7 +19,7 @@ variable "private_ip" {
 }
 
 variable "public_ip" {
-  type    = bool
+  type = bool
   default = false
 }
 
