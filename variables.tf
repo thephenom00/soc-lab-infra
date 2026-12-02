@@ -42,3 +42,14 @@ variable "ansible_public_key_path" {
   type = string
   default = "~/.ssh/soc-ansible.pub"
 }
+
+variable "elk_location" {
+  type = string
+  default = "belgiumcentral"
+}
+
+variable "elk_size" {
+  type = string
+  default = "Standard_D2as_v4"
+}
+

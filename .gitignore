@@ -5,9 +5,6 @@
 *.tfstate
 *.tfstate.*
 
-# Variable files (may contain sensitive values)
-*.tfvars
-*.tfvars.json
 
 # Terraform plan files
 *.tfplan
